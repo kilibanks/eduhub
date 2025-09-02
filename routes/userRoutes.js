@@ -1,14 +1,9 @@
-import express from "express";
-import {
-  registerUser,
-  loginUser,
-  validateRegister,
-  validateLogin,
-} from "../controllers/userController.js";
+import { Router } from "express";
+import { handleRegister, handleLogin } from "../controllers/userController.js";
 
-const router = express.Router();
+const userRouter = Router();
 
-router.post("/register", validateRegister, registerUser);
-router.post("/login", validateLogin, loginUser);
+userRouter.route("/register").post(handleRegister);
+userRouter.route("/login").post(handleLogin);
 
-export default router;
+export default userRouter;

@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import Header from "./components/Header";
-import LoginForm from "./components/LoginForm";
-import RegisterForm from "./components/RegisterForm";
-import CourseList from "./components/CourseList";
+import Header from "./components/Header.jsx";
+import LoginForm from "./components/LoginForm.jsx";
+import RegisterForm from "./components/RegisterForm.jsx";
+import CourseList from "./components/CourseList.jsx";
 
 function App() {
   const [courses, setCourses] = useState([]);
