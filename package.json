@@ -4,7 +4,10 @@
   "type": "module",
   "main": "server.js",
   "scripts": {
-    "dev": "nodemon server.js",
+    "dev": "vite",
+    "dev:server": "nodemon server.js",
+    "build": "vite build",
+    "preview": "vite preview",
     "start": "node server.js",
     "seed": "node seed/seed.js"
   },
@@ -15,11 +18,15 @@
     "express": "^4.19.2",
     "express-validator": "^7.0.1",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.5.0",
     "morgan": "^1.10.0",
-    "pdfkit": "^0.15.0"
+    "pdfkit": "^0.15.0",
+    "pg": "^8.22.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.0"
+    "@vitejs/plugin-react": "^6.0.2",
+    "nodemon": "^3.1.0",
+    "vite": "^8.0.16"
   }
 }

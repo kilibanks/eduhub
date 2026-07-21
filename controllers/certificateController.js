@@ -9,14 +9,11 @@ export const validateIssue = [
 ];
 
 export const myCertificates = async (req, res) => {
-  const certs = await Certificate.find({ user: req.user._id })
-    .populate("course", "title")
-    .sort({ createdAt: -1 });
+  const certs = await Certificate.findByUser(req.user.id);
 
-  // match frontend expected shape
   const shaped = certs.map((c) => ({
-    _id: c._id,
-    courseTitle: c.course?.title || "Course",
+    _id: c.id,
+    courseTitle: c.courseTitle || "Course",
     score: c.score,
     date: c.issuedAt,
   }));
@@ -33,8 +30,8 @@ export const issueCertificate = async (req, res) => {
   if (!course) return res.status(404).json({ message: "Course not found" });
 
   const cert = await Certificate.create({
-    user: req.user._id,
-    course: courseId,
+    userId: req.user.id,
+    courseId,
     score,
   });
 
@@ -42,19 +39,16 @@ export const issueCertificate = async (req, res) => {
 };
 
 export const downloadCertificate = async (req, res) => {
-  const cert = await Certificate.findById(req.params.id).populate(
-    "user course"
-  );
+  const cert = await Certificate.findById(req.params.id);
   if (!cert) return res.status(404).json({ message: "Certificate not found" });
-  if (String(cert.user._id) !== String(req.user._id)) {
+  if (String(cert.userId) !== String(req.user.id)) {
     return res.status(403).json({ message: "Forbidden" });
   }
 
-  // Generate a simple PDF on the fly
   res.setHeader("Content-Type", "application/pdf");
   res.setHeader(
     "Content-Disposition",
-    `attachment; filename=certificate_${cert._id}.pdf`
+    `attachment; filename=certificate_${cert.id}.pdf`,
   );
 
   const doc = new PDFDocument({ size: "A4", margin: 50 });
@@ -73,10 +67,10 @@ export const downloadCertificate = async (req, res) => {
   doc.fontSize(18).text("Certificate of Completion", { align: "center" });
   doc.moveDown(1.5);
 
-  doc.fontSize(14).text(`Awarded to: ${cert.user.name}`, { align: "center" });
+  doc.fontSize(14).text(`Awarded to: ${cert.userName}`, { align: "center" });
   doc
     .moveDown(0.5)
-    .text(`For completing: ${cert.course.title}`, { align: "center" });
+    .text(`For completing: ${cert.courseTitle}`, { align: "center" });
   doc.moveDown(0.5).text(`Score: ${cert.score}%`, { align: "center" });
   doc
     .moveDown(0.5)

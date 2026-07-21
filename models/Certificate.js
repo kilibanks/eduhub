@@ -1,11 +1,34 @@
-import mongoose from "mongoose";
+import { pool } from "../config/db.js";
 
-const certificateSchema = new mongoose.Schema({
-  user: { type: mongoose.Schema.Types.ObjectId, ref: "User", required: true },
-  course: { type: mongoose.Schema.Types.ObjectId, ref: "Course", required: true },
-  issuedAt: { type: Date, default: Date.now },
+const mapCert = (row) => ({
+  id: row.id,
+  userId: row.userId,
+  courseId: row.courseId,
+  score: row.score,
+  issuedAt: row.issuedAt,
 });
 
-const Certificate = mongoose.model("Certificate", certificateSchema);
+const create = async ({ userId, courseId, score }) => {
+  const { rows } = await pool.query(
+    `INSERT INTO certificates (user_id, course_id, score)
+     VALUES ($1, $2, $3)
+     RETURNING id, user_id AS "userId", course_id AS "courseId", score, issued_at AS "issuedAt"`,
+    [userId, courseId, score],
+  );
+  return mapCert(rows[0]);
+};
 
-export default Certificate;
+const findByUser = async (userId) => {
+  const { rows } = await pool.query(
+    `SELECT c.id, c.user_id AS "userId", c.course_id AS "courseId", c.score,
+            c.issued_at AS "issuedAt", co.title AS "courseTitle"
+     FROM certificates c
+     JOIN courses co ON co.id = c.course_id
+     WHERE c.user_id = $1
+     ORDER BY c.issued_at DESC`,
+    [userId],
+  );
+  return rows;
+};
+
+export default { create, findByUser };

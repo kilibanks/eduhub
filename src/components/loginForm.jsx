@@ -1,18 +1,29 @@
 import React, { useState } from "react";
 
-function LoginForm() {
+function LoginForm({ apiBase, onLogin }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    const response = await fetch("http://localhost:5000/api/users/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password }),
-    });
-    const data = await response.json();
-    alert(data.message || "Login successful");
+    try {
+      const response = await fetch(`${apiBase}/api/users/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        alert(data.message || "Login failed");
+        return;
+      }
+      alert(data.message || "Login successful");
+      setEmail("");
+      setPassword("");
+      onLogin({ token: data.token, user: data.user });
+    } catch (error) {
+      alert("Network error. Please try again.");
+    }
   };
 
   return (

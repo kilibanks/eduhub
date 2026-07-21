@@ -2,7 +2,7 @@ import { body, validationResult } from "express-validator";
 import Course from "../models/Course.js";
 
 export const getCourses = async (_req, res) => {
-  const courses = await Course.find().sort({ createdAt: -1 });
+  const courses = await Course.findAll();
   res.json(courses);
 };
 

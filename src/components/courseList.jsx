@@ -7,7 +7,7 @@ function CourseList({ courses }) {
       <div className="course-grid">
         {courses.length > 0 ? (
           courses.map((course) => (
-            <div key={course._id} className="course-card">
+            <div key={course._id || course.id} className="course-card">
               <h3>{course.title}</h3>
               <p>{course.description}</p>
             </div>

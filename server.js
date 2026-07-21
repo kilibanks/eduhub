@@ -9,12 +9,16 @@ import courseRoutes from "./routes/courseRoutes.js";
 import certificateRoutes from "./routes/certificateRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 
+import adminRoutes from "./routes/adminRoutes.js";
+
+
 dotenv.config();
 
 const app = express();
 
 // Enable CORS (allow requests from frontend)
-app.use(cors({ origin: "http://localhost:5000" }));
+const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
+app.use(cors({ origin: FRONTEND_URL }));
 
 app.use(express.json());
 
@@ -27,6 +31,14 @@ app.use(express.static(path.join(__dirname, "PUBLIC")));
 app.use("/api/users", userRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/certificates", certificateRoutes);
+app.use("/api/admin", adminRoutes);
+
+// Serve frontend build in production
+const CLIENT_BUILD_PATH = path.join(__dirname, "dist");
+app.use(express.static(CLIENT_BUILD_PATH));
+app.get("/*", (req, res) => {
+  res.sendFile(path.join(CLIENT_BUILD_PATH, "index.html"));
+});
 
 // Error handling middleware
 app.use(notFound);

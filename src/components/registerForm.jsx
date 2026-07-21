@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-function RegisterForm() {
+function RegisterForm({ apiBase }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -10,7 +10,7 @@ function RegisterForm() {
     e.preventDefault();
     setLoading(true);
     try {
-      const response = await fetch("http://localhost:5000/api/users/register", {
+      const response = await fetch(`${apiBase}/api/users/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password }),
