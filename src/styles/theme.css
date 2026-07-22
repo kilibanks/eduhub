@@ -1,0 +1,33 @@
+/* src/styles/theme.css
+   Shared color + type tokens for KILI EDU — used by both styles.css
+   (main site) and admin.css (admin dashboard) so the whole app feels
+   like one product instead of two different styles bolted together. */
+
+:root {
+  /* Core palette */
+  --ink: #14181F;
+  --indigo: #2B4570;
+  --indigo-light: #3D5C8C;
+  --marigold: #F2A93B;
+  --marigold-dark: #C98419;
+  --coral: #E4572E;
+  --coral-soft: #FBE6DE;
+  --green: #4C956C;
+  --green-soft: #E1F0E6;
+  --neutral: #8C8C88;
+
+  /* Surfaces */
+  --paper: #FBF8F3;
+  --panel: #FFFFFF;
+  --border: #E9E3D8;
+
+  /* Text */
+  --text: #1D2027;
+  --text-muted: #6B6E76;
+  --text-on-dark: #F2EFE9;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}

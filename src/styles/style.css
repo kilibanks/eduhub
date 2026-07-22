@@ -1,63 +1,175 @@
+/* src/styles/styles.css */
+@import "./theme.css";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap');
+
+* { box-sizing: border-box; }
+
 body {
-  font-family: Arial, sans-serif;
+  font-family: var(--font-body);
   margin: 0;
-  background: #f4f4f9;
+  background: var(--paper);
+  color: var(--text);
 }
 
 .header {
   text-align: center;
-  background: #0d47a1;
-  color: white;
-  padding: 20px;
+  background: linear-gradient(135deg, var(--indigo) 0%, var(--indigo-light) 100%);
+  color: var(--text-on-dark);
+  padding: 28px 20px;
+  border-bottom: 4px solid var(--marigold);
+}
+
+.header h1,
+.header h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin: 8px 0 0;
+  letter-spacing: 0.01em;
 }
 
 .logo {
   width: 80px;
 }
 
-.form {
-  background: white;
-  padding: 20px;
-  margin: 20px auto;
-  width: 300px;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+.user-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--green-soft);
+  color: var(--green);
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 500;
 }
 
-.form input {
+.form {
+  background: var(--panel);
+  padding: 28px;
+  margin: 28px auto;
+  width: 320px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  box-shadow: 0 4px 16px rgba(20, 24, 31, 0.06);
+}
+
+.form h2, .form h3 {
+  font-family: var(--font-display);
+  color: var(--indigo);
+  margin-top: 0;
+}
+
+.form input,
+.form textarea {
   display: block;
   width: 100%;
   margin: 10px 0;
-  padding: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  background: var(--paper);
+}
+
+.form input:focus,
+.form textarea:focus {
+  outline: none;
+  border-color: var(--marigold);
+  box-shadow: 0 0 0 3px rgba(242, 169, 59, 0.2);
 }
 
 button {
-  background: #0d47a1;
-  color: white;
+  background: var(--marigold);
+  color: var(--ink);
   border: none;
-  padding: 10px;
+  padding: 11px;
   width: 100%;
-  border-radius: 5px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
   cursor: pointer;
+  transition: background 0.15s ease, transform 0.1s ease;
 }
 
 button:hover {
-  background: #1565c0;
+  background: var(--marigold-dark);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.logout-button {
+  width: auto;
+  background: transparent;
+  color: var(--coral);
+  border: 1px solid var(--coral);
+  padding: 8px 16px;
+}
+
+.logout-button:hover {
+  background: var(--coral-soft);
 }
 
 .courses {
-  padding: 20px;
+  padding: 32px 20px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.courses h2 {
+  font-family: var(--font-display);
+  color: var(--indigo);
+  border-left: 4px solid var(--marigold);
+  padding-left: 12px;
 }
 
 .course-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 16px;
 }
 
 .course-card {
-  background: white;
-  padding: 15px;
-  border-radius: 8px;
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  background: var(--panel);
+  padding: 18px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--indigo);
+  box-shadow: 0 2px 8px rgba(20, 24, 31, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.course-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(20, 24, 31, 0.1);
+}
+
+.course-card h3 {
+  font-family: var(--font-display);
+  color: var(--indigo);
+  margin-top: 0;
+}
+
+.course-card p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.admin-panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--coral);
+  border-radius: 12px;
+  padding: 20px;
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.admin-panel h2 {
+  font-family: var(--font-display);
+  color: var(--coral);
+  margin-top: 0;
 }

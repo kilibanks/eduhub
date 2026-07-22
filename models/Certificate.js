@@ -4,23 +4,27 @@ const mapCert = (row) => ({
   id: row.id,
   userId: row.userId,
   courseId: row.courseId,
-  score: row.score,
+  message: row.message,
   issuedAt: row.issuedAt,
 });
 
-const create = async ({ userId, courseId, score }) => {
+const create = async ({
+  userId,
+  courseId,
+  message = "Congratulations on completing the course!",
+}) => {
   const { rows } = await pool.query(
-    `INSERT INTO certificates (user_id, course_id, score)
+    `INSERT INTO certificates (user_id, course_id, message)
      VALUES ($1, $2, $3)
-     RETURNING id, user_id AS "userId", course_id AS "courseId", score, issued_at AS "issuedAt"`,
-    [userId, courseId, score],
+     RETURNING id, user_id AS "userId", course_id AS "courseId", message, issued_at AS "issuedAt"`,
+    [userId, courseId, message],
   );
   return mapCert(rows[0]);
 };
 
 const findByUser = async (userId) => {
   const { rows } = await pool.query(
-    `SELECT c.id, c.user_id AS "userId", c.course_id AS "courseId", c.score,
+    `SELECT c.id, c.user_id AS "userId", c.course_id AS "courseId", c.message,
             c.issued_at AS "issuedAt", co.title AS "courseTitle"
      FROM certificates c
      JOIN courses co ON co.id = c.course_id

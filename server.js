@@ -8,7 +8,7 @@ import userRoutes from "./routes/userRoutes.js";
 import courseRoutes from "./routes/courseRoutes.js";
 import certificateRoutes from "./routes/certificateRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
-
+import moduleRoutes from "./routes/moduleRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
 
 
@@ -32,7 +32,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/certificates", certificateRoutes);
 app.use("/api/admin", adminRoutes);
-
+app.use("/api/modules", moduleRoutes);
 // Serve frontend build in production
 const CLIENT_BUILD_PATH = path.join(__dirname, "dist");
 app.use(express.static(CLIENT_BUILD_PATH));

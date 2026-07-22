@@ -3,7 +3,7 @@ import Header from "./components/Header.jsx";
 import LoginForm from "./components/loginForm.jsx";
 import RegisterForm from "./components/registerForm.jsx";
 import CourseList from "./components/courseList.jsx";
-import AdminPanel from "./components/AdminPanel.jsx";
+import AdminDashboard from "./pages/AdminDashboard";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:5000";
 
@@ -43,9 +43,21 @@ function App() {
     localStorage.removeItem("authToken");
   };
 
-  const handleCourseCreated = (course) => {
-    setCourses((prev) => [course, ...prev]);
-  };
+  // Admins see the full dashboard instead of the regular site
+  if (user?.role === "admin" && token) {
+    return (
+      <div>
+        <Header />
+        <section className="user-status">
+          <p>Signed in as {user.name} (admin)</p>
+          <button className="logout-button" onClick={handleLogout}>
+            Logout
+          </button>
+        </section>
+        <AdminDashboard />
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -66,14 +78,6 @@ function App() {
             <RegisterForm apiBase={API_BASE} />
           </>
         )}
-
-        {user?.role === "admin" && token ? (
-          <AdminPanel
-            apiBase={API_BASE}
-            token={token}
-            onCourseCreated={handleCourseCreated}
-          />
-        ) : null}
 
         <CourseList courses={courses} />
       </main>
