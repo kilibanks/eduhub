@@ -5,10 +5,12 @@ import {
   fetchModulesForCourse,
   createModule,
 } from "../../api/adminApi";
+import ModuleContentManager from "./ModuleContentManager";
 
 export default function ModulesTab({ selectedCourse, onSelectCourse }) {
   const [courses, setCourses] = useState([]);
   const [modules, setModules] = useState([]);
+  const [selectedModule, setSelectedModule] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [showForm, setShowForm] = useState(false);
@@ -117,27 +119,38 @@ export default function ModulesTab({ selectedCourse, onSelectCourse }) {
             <div className="ledger">
               <div
                 className="ledger__row is-header"
-                style={{ gridTemplateColumns: "50px 1fr 2fr" }}
+                style={{ gridTemplateColumns: "50px 1fr 2fr 110px" }}
               >
                 <span>#</span>
                 <span>Title</span>
                 <span>Description</span>
+                <span></span>
               </div>
               {modules.map((m) => (
                 <div
                   key={m.id}
                   className="ledger__row"
-                  style={{ gridTemplateColumns: "50px 1fr 2fr" }}
+                  style={{ gridTemplateColumns: "50px 1fr 2fr 110px" }}
                 >
                   <span className="ledger__cell--mono">{m.orderIndex}</span>
                   <span className="ledger__cell--main">{m.title}</span>
                   <span style={{ color: "var(--text-muted)" }}>
                     {m.description}
                   </span>
+                  <button
+                    className="admin-btn admin-btn--ghost"
+                    onClick={() =>
+                      setSelectedModule(selectedModule?.id === m.id ? null : m)
+                    }
+                  >
+                    {selectedModule?.id === m.id ? "Hide" : "Manage content"}
+                  </button>
                 </div>
               ))}
             </div>
           )}
+
+          {selectedModule && <ModuleContentManager module={selectedModule} />}
         </>
       )}
 

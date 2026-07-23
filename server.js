@@ -10,7 +10,7 @@ import certificateRoutes from "./routes/certificateRoutes.js";
 import { notFound, errorHandler } from "./middleware/errorMiddleware.js";
 import moduleRoutes from "./routes/moduleRoutes.js";
 import adminRoutes from "./routes/adminRoutes.js";
-
+import moduleContentRoutes from "./routes/moduleContentRoutes.js";
 
 dotenv.config();
 
@@ -28,6 +28,8 @@ const __dirname = path.dirname(__filename);
 app.use(express.static(path.join(__dirname, "PUBLIC")));
 
 // Routes
+app.use("/api/modules", moduleContentRoutes);
+app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 app.use("/api/users", userRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/certificates", certificateRoutes);
